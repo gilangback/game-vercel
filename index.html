@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Game Klik Cepat</title>
+</head>
+<body style="text-align:center; font-family:sans-serif;">
+  <h1>Game Klik Cepat</h1>
+  <h2 id="score">Score: 0</h2>
+  <h2 id="time">Time: 10</h2>
+  <button onclick="klik()">Klik Saya!</button>
+  <br><br>
+  <button onclick="mulai()">Mulai Game</button>
+
+  <script>
+    let score = 0;
+    let time = 10;
+    let jalan = false;
+
+    function mulai() {
+      score = 0;
+      time = 10;
+      jalan = true;
+      update();
+
+      let timer = setInterval(() => {
+        time--;
+        update();
+
+        if (time === 0) {
+          clearInterval(timer);
+          jalan = false;
+          alert("Game selesai! Score: " + score);
+        }
+      }, 1000);
+    }
+
+    function klik() {
+      if (jalan) {
+        score++;
+        update();
+      }
+    }
+
+    function update() {
+      document.getElementById("score").innerText = "Score: " + score;
+      document.getElementById("time").innerText = "Time: " + time;
+    }
+  </script>
+</body>
+</html>
